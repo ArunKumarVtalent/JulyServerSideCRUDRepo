@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Create
+{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <div class="row" style="margin-bottom: 20px;text-align: center;background-color: green;color:aqua;">
+        <div class="col-sm-12">
+            <h1>Employee Registration</h1>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Name</b></div>
+        <div class="col-sm-3">
+            <input type="text" name="txtEName" class="form-control" placeholder="Please enter name...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Password</b></div>
+        <div class="col-sm-3">
+            <input type="password" name="txtPwd" class="form-control" placeholder="Please enter password...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Password</b></div>
+        <div class="col-sm-3">
+            <input type="radio" name="Gender" value="Male" checked/><span style="font-weight: bold;">Male</span>
+            <input type="radio" name="Gender" value="Female"/><span style="font-weight: bold;">Female</span>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Phone</b></div>
+        <div class="col-sm-3">
+            <input type="text" name="txtPhone" class="form-control" placeholder="Please enter phone...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Email</b></div>
+        <div class="col-sm-3">
+            <input type="text" name="txtEmail" class="form-control" placeholder="Please enter email...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Date Of Birth</b></div>
+        <div class="col-sm-3">
+            <input type="date" name="txtDOB" class="form-control" placeholder="Please select DOB...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Salary</b></div>
+        <div class="col-sm-3">
+            <input type="text" name="txtSalary" class="form-control" placeholder="Please enter salary...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Address</b></div>
+        <div class="col-sm-3">
+            <textarea rows="4" name="txtAddress" class="form-control" placeholder="Please enter address...!"></textarea>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Department</b></div>
+        <div class="col-sm-3">
+            <select name="ddlDeptNo" class="form-control">
+                <option value="0">-Select Department-</option>
+                {% for dept in depts %}
+                    <option value="{{dept.DeptNo}}">{{dept.DeptNo}} - {{dept.Dname}} - {{dept.Location}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;text-align: center;">
+        <div class="col-sm-12">
+            <input type="submit" value="Register" name="Register" class="btn btn-primary"/> 
+            <input type="submit" value="Cancel" name="Register" class="btn btn-danger"/> 
+        </div>
+    </div>
+</form>    
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Delete
+{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <div class="row" style="margin-bottom: 20px;text-align: center;background-color: green;color:aqua;">
+        <div class="col-sm-12">
+            <h1>Employee Delete</h1>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>EmpId</b></div>
+        <div class="col-sm-3">
+            <input type="text" value="{{ empData.EmpId }}" name="txtEmpId" disabled style="background-color: lightgray;" class="form-control" placeholder="Please enter employee ID...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Name</b></div>
+        <div class="col-sm-3">
+            <input type="text" disabled style="background-color: lightgray;" value="{{ empData.Ename }}" name="txtEName" class="form-control" placeholder="Please enter name...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Password</b></div>
+        <div class="col-sm-3">
+            <input type="password" disabled style="background-color: lightgray;" value="{{ empData.Password }}" name="txtPwd" class="form-control" placeholder="Please enter password...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Password</b></div>
+        <div class="col-sm-3">
+            <input type="radio"  disabled style="background-color: lightgray;" name="Gender" value="Male" {% if empData.Gender == "Male" %}checked{% endif %}/><span style="font-weight: bold;">Male</span>
+            <input type="radio" disabled style="background-color: lightgray;" name="Gender" value="Female" {% if empData.Gender == "Female" %}checked{% endif %}/><span style="font-weight: bold;">Female</span>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Phone</b></div>
+        <div class="col-sm-3">
+            <input type="text" disabled style="background-color: lightgray;" value="{{ empData.Phone }}" name="txtPhone" class="form-control" placeholder="Please enter phone...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Email</b></div>
+        <div class="col-sm-3">
+            <input type="text" disabled style="background-color: lightgray;" value="{{ empData.Email }}" name="txtEmail" class="form-control" placeholder="Please enter email...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Date Of Birth</b></div>
+        <div class="col-sm-3">
+            <input type="date" disabled style="background-color: lightgray;" value="{{ empData.DOB|date:'Y-m-d' }}" name="txtDOB" class="form-control" placeholder="Please select DOB...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Salary</b></div>
+        <div class="col-sm-3">
+            <input type="text" disabled style="background-color: lightgray;" value="{{ empData.Salary }}" name="txtSalary" class="form-control" placeholder="Please enter salary...!"/>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Address</b></div>
+        <div class="col-sm-3">
+            <textarea rows="4" disabled style="background-color: lightgray;" name="txtAddress" class="form-control" placeholder="Please enter address...!">{{ empData.Address }}</textarea>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2"><b>Department</b></div>
+        <div class="col-sm-3">
+            <select name="ddlDeptNo" disabled style="background-color: lightgray;" class="form-control">
+                <option value="0">-Select Department-</option>
+                {% for dept in depts %}
+                    <option value="{{dept.DeptNo}}" {% if empData.DeptNo == dept.DeptNo %}selected{% endif %}>
+                        {{dept.DeptNo}} - {{dept.Dname}} - {{dept.Location}}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+    <div class="row" style="margin-bottom: 10px;text-align: center;">
+        <div class="col-sm-12">
+            <input type="submit" value="Do you really want to delete this record?" name="Delete" class="btn btn-danger"/> 
+            <input type="submit" value="Cancel" name="Delete" class="btn btn-secondary"/> 
+        </div>
+    </div>
+</form>    
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block title %}
+    Create
+{% endblock %}
+
+{% block content %}
+    <div style="color: green;">
+        {% for message in messages %}
+            <h1>{{ message }}</h1>
+        {% endfor %}
+    </div>    
+{% endblock %}

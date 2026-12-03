@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block content %}
+<form method="post">
+{% csrf_token %}
+<div class="row" style="background-color: yellow;color: red;">
+    <div class="col-sm-12">
+        <h1>Employee Detail</h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <h1>Filter : </h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">Select Gender</div>
+    <div class="col-sm-3">
+        <select class="form-control" id="ddlGender" name="Gender">
+            <option value="">-- Select Gender --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+    </div>
+    <div class="col-sm-6"></div>
+</div>
+<div class="row">
+    <div class="col-sm-3">Select Department</div>
+    <div class="col-sm-3">
+        <select class="form-control" id="ddlDeptNo" name="DeptNo">
+            <option value="">-- Select Department --</option>
+            {% for dept in depts %}
+                <option value="{{ dept.DeptNo }}">{{ dept.Dname }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-sm-6"></div>
+</div>
+<div class="row">
+    <div class="col-sm-3">
+        <button type="submit" class="btn btn-primary" id="btnFilter" name="btnFilter">Filter</button>
+    </div>
+    <div class="col-sm-9"></div>
+</div>
+    
+    {% if empList %}
+        <table class = "table table-hover">
+            <thead>
+                <tr>
+                    {% for column in columns %}
+                        <th>{{ column }}</th>
+                    {% endfor %}
+                    <th>Operations</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in empList %}
+                    <tr>
+                        <td>{{ employee.EmpId }}</td>
+                        <td>{{ employee.Ename }}</td>
+                        <td>{{ employee.Password }}</td>
+                        <td>{{ employee.Gender }}</td>
+                        <td>{{ employee.Phone }}</td>
+                        <td>{{ employee.Email }}</td>
+                        <td>{{ employee.DOB }}</td>
+                        <td>{{ employee.Salary }}</td>
+                        <td>{{ employee.Address }}</td>
+                        <td>{{ employee.DeptNo }}</td>
+                        <td>
+                            <a class="btn btn-success" href="{% url 'edit' employee.EmpId %}">Edit</a> | 
+                            <a class="btn btn-danger" href="{% url 'delete' employee.EmpId %}">Delete</a> 
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No employees found.</p>
+    {% endif %}
+</form>
+{% endblock %}

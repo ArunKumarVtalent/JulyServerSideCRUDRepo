@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My-App-CRUD : {% block title %}{% endblock %}</title>
+    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet"/>
+</head>
+<body>
+    <!--Header-->
+    <div class="row">
+        <div class="col-sm-12">
+            <h1>Header</h1>
+        </div>
+    </div>
+    <hr/>
+     <!--Header-->
+    <div class="row">
+        <div class="col-sm-12">
+            {% block content %}{% endblock %}
+            <div>
+                <a href="{% url 'home' %}">Go back to Home...!</a>
+            </div>
+        </div>
+    </div>
+    <hr/>
+     <!--Header-->
+    <div class="row">
+        <div class="col-sm-12">
+            <h1>Footer</h1>
+        </div>
+    </div>
+</body>
+</html>
